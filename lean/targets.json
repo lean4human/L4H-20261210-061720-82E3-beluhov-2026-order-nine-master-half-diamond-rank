@@ -24,6 +24,30 @@
           "value": "本题考察低奇数阶的半菱形秩有限性可以推广多远，具体问 $9$ 阶符号序列中是否每个尺寸都有非零的半菱形子式。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed spans 0 through 8, with recursion applied in both directions. The smallest minor has size one, and signed offsets are allowed when the congruences hold.",
+        "correspondence": {
+          "conclusion": "For each nonnegative integer r, some admissible pair of length r+1 produces a nonzero determinant in the rational function field.",
+          "correspondence": "Fin 4 ⊕ Fin 9 labels the thirteen variables. The master predicate fixes the recurrence and seed, while the finite matrix definition evaluates the self-product at the paper’s ordered intersections.",
+          "definitions": "Equation (S) and the master construction are in §2 pp. 4–5. The product is in §1 p. 2, with the self-product convention on p. 23. The offset, minor and half-diamond rank definitions are in §2 p. 6.",
+          "hypotheses": "Use four independent coefficient variables, nine independent seed variables, a two-sided everywhere nonzero master sequence, distinct offsets within each list, one common parity and the modulo-four condition on at least one list.",
+          "reviewer": "site-review-qg4DperyOJCCYeLQkIa1G3-Uc8S4cst2pWywS7sbsrQ",
+          "scope": "The frozen target is the positive proposition for the full order-9 master sequence in the second question. The unit specialization, the order-8 question and the questions about higher orders and Gale–Robinson types have separate coordinates.",
+          "source_statement": "Beluhov, Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, §10 p. 23, paragraph two, second question, master sequence case."
+        },
+        "dependencies": "The correspondence uses the paper’s two-sided master construction, the product and half-diamond definitions, exact division for even numerators, and finite determinants with the least-integer definition of rank.",
+        "domains": "The field is the fraction field of the polynomial ring over ℚ in thirteen variables. Sequence indices and offsets are integers, the bound r is natural, and each matrix has both index types Fin (r+1).",
+        "evidence": {
+          "audit_sha256": "8b25ca87761969a6c9865c471c98a70bb3244b8f582120179b56c514e0de440d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "163dc8a1bd42d0ac4188519acc1d77beb77494dfbca676011e58b0037983b3ea"
+        },
+        "nonvacuity": "Unit positivity supplies the master construction through defined specialization at every step. Offsets dᵢ=4i and aⱼ=2j are admissible at every size, and the seed gives a nonzero one-by-one minor.",
+        "preparer": "site-publication-20208f88a624f25593e220c8fc4a0a2eca631db4",
+        "reviewer": "site-review-qg4DperyOJCCYeLQkIa1G3-Uc8S4cst2pWywS7sbsrQ",
+        "source_sha256": "caa8d837d4288f5a0c7e9560ed93bee12a3c596eccfbf064fd042c76e13fd41d",
+        "target_digest": "2cb161954e341eb42bb4f80136bfc1da1db47f3bc39696bb3f1cd9c13506ffc3"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "20208f88a624f25593e220c8fc4a0a2eca631db4",
         "sha256": "caa8d837d4288f5a0c7e9560ed93bee12a3c596eccfbf064fd042c76e13fd41d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2cb161954e341eb42bb4f80136bfc1da1db47f3bc39696bb3f1cd9c13506ffc3"
     }
   }

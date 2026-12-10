@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_8)$ be the rational function field in thirteen independent indeterminates.",
+      "id": "rational-function-field",
+      "lean_fragment": "abbrev BeluhovSomosNineField := FractionRing (MvPolynomial (Fin 4 ⊕ Fin 9) ℚ)\n\nnoncomputable def beluhovSomosNineVariable (v : Fin 4 ⊕ Fin 9) : BeluhovSomosNineField :=\n  algebraMap (MvPolynomial (Fin 4 ⊕ Fin 9) ℚ) BeluhovSomosNineField (MvPolynomial.X v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S$ be the nonzero-term, doubly infinite master Somos sequence of order $9$ over $K$, with seed $S_j=x_j$ for $0\\le j\\le 8$",
+      "id": "master-seed-and-nonzero-terms",
+      "lean_fragment": "def beluhovIsSomosNineMaster (s : ℤ → BeluhovSomosNineField) : Prop :=\n  (∀ k : ℤ, s k ≠ 0) ∧\n    (∀ j : Fin 9, s (Int.ofNat j.val) = beluhovSomosNineVariable (Sum.inr j)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and recurrence\n$$\nS_kS_{k+9}=\\alpha_1 S_{k+1}S_{k+8}+\\alpha_2 S_{k+2}S_{k+7}\n+\\alpha_3 S_{k+3}S_{k+6}+\\alpha_4 S_{k+4}S_{k+5}\n\\qquad(k\\in\\mathbb{Z}).\n$$",
+      "id": "order-nine-recurrence",
+      "lean_fragment": "    (∀ k : ℤ, s k * s (k + 9) =\n      beluhovSomosNineVariable (Sum.inl 0) * s (k + 1) * s (k + 8) +\n      beluhovSomosNineVariable (Sum.inl 1) * s (k + 2) * s (k + 7) +\n      beluhovSomosNineVariable (Sum.inl 2) * s (k + 3) * s (k + 6) +\n      beluhovSomosNineVariable (Sum.inl 3) * s (k + 4) * s (k + 5))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is indexed by all of $\\mathbb{Z}$. At each step, specialization of the indeterminates to $1$ gives the corresponding positive term of the order-$9$ unit Somos sequence. Thus no term is zero in $K$, and the recurrence and seed determine the master sequence uniquely in both directions.",
+      "id": "two-sided-existence-and-uniqueness",
+      "lean_fragment": "  ∃ s : ℤ → BeluhovSomosNineField, beluhovIsSomosNineMaster s ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonnegative integer $r$, take integer lists $d_1,\\ldots,d_{r+1}$ of diagonal offsets and $a_1,\\ldots,a_{r+1}$ of anti-diagonal offsets. The entries within each list must be distinct, all offsets in both lists must have the same residue modulo $2$, and the entries of at least one of the lists must all have the same residue modulo $4$.",
+      "id": "half-diamond-offsets",
+      "lean_fragment": "def beluhovHalfDiamondOffsets {n : ℕ} (d a : Fin n → ℤ) : Prop :=\n  Function.Injective d ∧ Function.Injective a ∧\n    (∀ i j, d i % 2 = a j % 2) ∧\n    ((∀ i j, d i % 4 = d j % 4) ∨ (∀ i j, a i % 4 = a j % 4))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The resulting half-diamond submatrix has entries\n$$\nH_{ij}=M\\!\\left(\\frac{d_i+a_j}{2},\\frac{a_j-d_i}{2}\\right)\n=S_{(d_i+a_j)/2}\\,S_{(a_j-d_i)/2},\n\\qquad 1\\le i,j\\le r+1.\n$$",
+      "id": "self-product-and-intersections",
+      "lean_fragment": "noncomputable def beluhovSomosNineHalfDiamond {n : ℕ}\n    (s : ℤ → BeluhovSomosNineField) (d a : Fin n → ℤ) :\n    Matrix (Fin n) (Fin n) BeluhovSomosNineField :=\n  Matrix.of fun i j => s ((d i + a j) / 2) * s ((a j - d i) / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the half-diamond rank of $M$ infinite? Equivalently, for every nonnegative integer $r$, can the offset lists be chosen so that $\\det H\\ne 0$?",
+      "id": "infinite-half-diamond-rank",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ s : ℤ → BeluhovSomosNineField, beluhovIsSomosNineMaster s ∧\n    ∀ r : ℕ, ∃ d a : Fin (r + 1) → ℤ,\n      beluhovHalfDiamondOffsets d a ∧\n        Matrix.det (beluhovSomosNineHalfDiamond s d a) ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20208f88a624f25593e220c8fc4a0a2eca631db4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition tests whether the order-9 master self-product has a nonzero half-diamond minor of every positive size, using the admissible offsets defined in the paper.",
+      "credit": "Nikolai Beluhov posed the order-9 master sequence question in arXiv:2602.24239v2, §10, p. 23. He reports a finite-field lower bound exceeding 2500 for the order-9 unit sequence in the preceding paragraph.",
+      "motivation": "Beluhov asks how the finite half-diamond rank results at lower odd orders extend when the full Somos recurrence has four independent coefficients.",
+      "statement": "Let $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_8)$ be the rational function field in thirteen independent indeterminates. Let $S$ be the nonzero-term, doubly infinite master Somos sequence of order $9$ over $K$, with seed $S_j=x_j$ for $0\\le j\\le 8$ and recurrence\n$$\nS_kS_{k+9}=\\alpha_1 S_{k+1}S_{k+8}+\\alpha_2 S_{k+2}S_{k+7}\n+\\alpha_3 S_{k+3}S_{k+6}+\\alpha_4 S_{k+4}S_{k+5}\n\\qquad(k\\in\\mathbb{Z}).\n$$\n\nWrite $M(u,v)=S_uS_v$ for $u,v\\in\\mathbb{Z}$. For a nonnegative integer $r$, take integer lists $d_1,\\ldots,d_{r+1}$ of diagonal offsets and $a_1,\\ldots,a_{r+1}$ of anti-diagonal offsets. The entries within each list must be distinct, all offsets in both lists must have the same residue modulo $2$, and the entries of at least one of the lists must all have the same residue modulo $4$. The resulting half-diamond submatrix has entries\n$$\nH_{ij}=M\\!\\left(\\frac{d_i+a_j}{2},\\frac{a_j-d_i}{2}\\right)\n=S_{(d_i+a_j)/2}\\,S_{(a_j-d_i)/2},\n\\qquad 1\\le i,j\\le r+1.\n$$\n\nIs the half-diamond rank of $M$ infinite? Equivalently, for every nonnegative integer $r$, can the offset lists be chosen so that $\\det H\\ne 0$?",
+      "title": "Does the order-9 master Somos sequence have infinite half-diamond rank?"
+    },
+    "zh": {
+      "contribution": "冻结命题以论文定义的半菱形偏移量刻画九阶主 Somos 序列的自乘积矩阵，问每个正整数尺寸是否都有非零子式。",
+      "credit": "Nikolai Beluhov 在 arXiv:2602.24239v2 第 10 节第 23 页提出九阶主序列问题，并在前一段报告九阶单位序列的半菱形秩经有限域计算大于 2500。",
+      "motivation": "Beluhov 研究较低奇数阶的有限半菱形秩能否推广，并对含四个独立递推系数的九阶主 Somos 序列提出问题。",
+      "statement": "设 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_8)$ 为由十三个代数独立的未定元生成的有理函数域。令 $S$ 为 $K$ 上各项非零的双向无穷 $9$ 阶主 Somos 序列。其初值为 $S_j=x_j$（$0\\le j\\le 8$），递推关系为\n$$\nS_kS_{k+9}=\\alpha_1 S_{k+1}S_{k+8}+\\alpha_2 S_{k+2}S_{k+7}\n+\\alpha_3 S_{k+3}S_{k+6}+\\alpha_4 S_{k+4}S_{k+5}\n\\qquad(k\\in\\mathbb{Z}).\n$$\n\n对 $u,v\\in\\mathbb{Z}$，记 $M(u,v)=S_uS_v$。给定非负整数 $r$，取对角线偏移量 $d_1,\\ldots,d_{r+1}$ 和反对角线偏移量 $a_1,\\ldots,a_{r+1}$，均为整数。每组内部的偏移量两两不同，两组的所有偏移量模 $2$ 同余，且至少有一组的所有偏移量模 $4$ 同余。所得半菱形子矩阵的元素为\n$$\nH_{ij}=M\\!\\left(\\frac{d_i+a_j}{2},\\frac{a_j-d_i}{2}\\right)\n=S_{(d_i+a_j)/2}\\,S_{(a_j-d_i)/2},\n\\qquad 1\\le i,j\\le r+1.\n$$\n\n问 $M$ 的半菱形秩是否无穷？等价地，对每个非负整数 $r$，能否选取满足上述条件的两组偏移量，使 $\\det H\\ne 0$？",
+      "title": "9 阶主 Somos 序列的半菱形秩是否无穷？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061720-82E3-beluhov-2026-order-nine-master-half-diamond-rank",
+  "review_scope": {
+    "boundary_cases": "The seed spans 0 through 8, with recursion applied in both directions. The smallest minor has size one, and signed offsets are allowed when the congruences hold.",
+    "correspondence": {
+      "conclusion": "For each nonnegative integer r, some admissible pair of length r+1 produces a nonzero determinant in the rational function field.",
+      "correspondence": "Fin 4 ⊕ Fin 9 labels the thirteen variables. The master predicate fixes the recurrence and seed, while the finite matrix definition evaluates the self-product at the paper’s ordered intersections.",
+      "definitions": "Equation (S) and the master construction are in §2 pp. 4–5. The product is in §1 p. 2, with the self-product convention on p. 23. The offset, minor and half-diamond rank definitions are in §2 p. 6.",
+      "hypotheses": "Use four independent coefficient variables, nine independent seed variables, a two-sided everywhere nonzero master sequence, distinct offsets within each list, one common parity and the modulo-four condition on at least one list.",
+      "reviewer": "site-review-qg4DperyOJCCYeLQkIa1G3-Uc8S4cst2pWywS7sbsrQ",
+      "scope": "The frozen target is the positive proposition for the full order-9 master sequence in the second question. The unit specialization, the order-8 question and the questions about higher orders and Gale–Robinson types have separate coordinates.",
+      "source_statement": "Beluhov, Diamond Determinants and Somos Sequences, arXiv:2602.24239v2, §10 p. 23, paragraph two, second question, master sequence case."
+    },
+    "dependencies": "The correspondence uses the paper’s two-sided master construction, the product and half-diamond definitions, exact division for even numerators, and finite determinants with the least-integer definition of rank.",
+    "domains": "The field is the fraction field of the polynomial ring over ℚ in thirteen variables. Sequence indices and offsets are integers, the bound r is natural, and each matrix has both index types Fin (r+1).",
+    "nonvacuity": "Unit positivity supplies the master construction through defined specialization at every step. Offsets dᵢ=4i and aⱼ=2j are admissible at every size, and the seed gives a nonzero one-by-one minor.",
+    "preparer": "site-publication-20208f88a624f25593e220c8fc4a0a2eca631db4",
+    "reviewer": "site-review-qg4DperyOJCCYeLQkIa1G3-Uc8S4cst2pWywS7sbsrQ",
+    "source_sha256": "caa8d837d4288f5a0c7e9560ed93bee12a3c596eccfbf064fd042c76e13fd41d",
+    "target_digest": "2cb161954e341eb42bb4f80136bfc1da1db47f3bc39696bb3f1cd9c13506ffc3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "arXiv:2602.24239v2, §10, second paragraph, second question, master-sequence case, printed and PDF p. 23.",
+    "path": "README.md",
+    "prior_credit": "On p. 23, Beluhov reports a finite-field computation showing that the half-diamond rank of the order-$9$ unit Somos sequence exceeds $2500$. For the unit sequence all coefficients and seed entries are $1$. Beluhov poses the infinite-rank question for the master sequence in the next paragraph.",
+    "revision": "20208f88a624f25593e220c8fc4a0a2eca631db4",
+    "sha256": "caa8d837d4288f5a0c7e9560ed93bee12a3c596eccfbf064fd042c76e13fd41d"
+  },
+  "source_digest": "caa8d837d4288f5a0c7e9560ed93bee12a3c596eccfbf064fd042c76e13fd41d",
+  "sources": {
+    "README.md": {
+      "sha256": "caa8d837d4288f5a0c7e9560ed93bee12a3c596eccfbf064fd042c76e13fd41d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev BeluhovSomosNineField := FractionRing (MvPolynomial (Fin 4 ⊕ Fin 9) ℚ)\n\nnoncomputable def beluhovSomosNineVariable (v : Fin 4 ⊕ Fin 9) : BeluhovSomosNineField :=\n  algebraMap (MvPolynomial (Fin 4 ⊕ Fin 9) ℚ) BeluhovSomosNineField (MvPolynomial.X v)\n\ndef beluhovIsSomosNineMaster (s : ℤ → BeluhovSomosNineField) : Prop :=\n  (∀ k : ℤ, s k ≠ 0) ∧\n    (∀ j : Fin 9, s (Int.ofNat j.val) = beluhovSomosNineVariable (Sum.inr j)) ∧\n    (∀ k : ℤ, s k * s (k + 9) =\n      beluhovSomosNineVariable (Sum.inl 0) * s (k + 1) * s (k + 8) +\n      beluhovSomosNineVariable (Sum.inl 1) * s (k + 2) * s (k + 7) +\n      beluhovSomosNineVariable (Sum.inl 2) * s (k + 3) * s (k + 6) +\n      beluhovSomosNineVariable (Sum.inl 3) * s (k + 4) * s (k + 5))\n\ndef beluhovHalfDiamondOffsets {n : ℕ} (d a : Fin n → ℤ) : Prop :=\n  Function.Injective d ∧ Function.Injective a ∧\n    (∀ i j, d i % 2 = a j % 2) ∧\n    ((∀ i j, d i % 4 = d j % 4) ∨ (∀ i j, a i % 4 = a j % 4))\n\nnoncomputable def beluhovSomosNineHalfDiamond {n : ℕ}\n    (s : ℤ → BeluhovSomosNineField) (d a : Fin n → ℤ) :\n    Matrix (Fin n) (Fin n) BeluhovSomosNineField :=\n  Matrix.of fun i j => s ((d i + a j) / 2) * s ((a j - d i) / 2)\n\ndef wishpool_target_prop : Prop :=\n  ∃ s : ℤ → BeluhovSomosNineField, beluhovIsSomosNineMaster s ∧\n    ∀ r : ℕ, ∃ d a : Fin (r + 1) → ℤ,\n      beluhovHalfDiamondOffsets d a ∧\n        Matrix.det (beluhovSomosNineHalfDiamond s d a) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "2cb161954e341eb42bb4f80136bfc1da1db47f3bc39696bb3f1cd9c13506ffc3"
+  },
+  "target_id": "proposition"
+}

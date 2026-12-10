@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061720-82E3-beluhov-2026-order-nine-master-half-diamond-rank",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_8)$ be the rational function field in thirteen independent indeterminates. Let $S$ be the nonzero-term, doubly infinite master Somos sequence of order $9$ over $K$, with seed $S_j=x_j$ for $0\\le j\\le 8$ and recurrence\n$$\nS_kS_{k+9}=\\alpha_1 S_{k+1}S_{k+8}+\\alpha_2 S_{k+2}S_{k+7}\n+\\alpha_3 S_{k+3}S_{k+6}+\\alpha_4 S_{k+4}S_{k+5}\n\\qquad(k\\in\\mathbb{Z}).\n$$\n\nWrite $M(u,v)=S_uS_v$ for $u,v\\in\\mathbb{Z}$. For a nonnegative integer $r$, take integer lists $d_1,\\ldots,d_{r+1}$ of diagonal offsets and $a_1,\\ldots,a_{r+1}$ of anti-diagonal offsets. The entries within each list must be distinct, all offsets in both lists must have the same residue modulo $2$, and the entries of at least one of the lists must all have the same residue modulo $4$. The resulting half-diamond submatrix has entries\n$$\nH_{ij}=M\\!\\left(\\frac{d_i+a_j}{2},\\frac{a_j-d_i}{2}\\right)\n=S_{(d_i+a_j)/2}\\,S_{(a_j-d_i)/2},\n\\qquad 1\\le i,j\\le r+1.\n$$\n\nIs the half-diamond rank of $M$ infinite? Equivalently, for every nonnegative integer $r$, can the offset lists be chosen so that $\\det H\\ne 0$?",
+          "title": "Does the order-9 master Somos sequence have infinite half-diamond rank?",
+          "value": "The question tests how far the finite half-diamond rank results for lower odd orders extend. It asks whether the order-$9$ recurrence admits nonvanishing half-diamond minors at every size in the symbolic sequence."
+        },
+        "zh": {
+          "statement": "设 $K=\\mathbb{Q}(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4,x_0,\\ldots,x_8)$ 为由十三个代数独立的未定元生成的有理函数域。令 $S$ 为 $K$ 上各项非零的双向无穷 $9$ 阶主 Somos 序列。其初值为 $S_j=x_j$（$0\\le j\\le 8$），递推关系为\n$$\nS_kS_{k+9}=\\alpha_1 S_{k+1}S_{k+8}+\\alpha_2 S_{k+2}S_{k+7}\n+\\alpha_3 S_{k+3}S_{k+6}+\\alpha_4 S_{k+4}S_{k+5}\n\\qquad(k\\in\\mathbb{Z}).\n$$\n\n对 $u,v\\in\\mathbb{Z}$，记 $M(u,v)=S_uS_v$。给定非负整数 $r$，取对角线偏移量 $d_1,\\ldots,d_{r+1}$ 和反对角线偏移量 $a_1,\\ldots,a_{r+1}$，均为整数。每组内部的偏移量两两不同，两组的所有偏移量模 $2$ 同余，且至少有一组的所有偏移量模 $4$ 同余。所得半菱形子矩阵的元素为\n$$\nH_{ij}=M\\!\\left(\\frac{d_i+a_j}{2},\\frac{a_j-d_i}{2}\\right)\n=S_{(d_i+a_j)/2}\\,S_{(a_j-d_i)/2},\n\\qquad 1\\le i,j\\le r+1.\n$$\n\n问 $M$ 的半菱形秩是否无穷？等价地，对每个非负整数 $r$，能否选取满足上述条件的两组偏移量，使 $\\det H\\ne 0$？",
+          "title": "9 阶主 Somos 序列的半菱形秩是否无穷？",
+          "value": "本题考察低奇数阶的半菱形秩有限性可以推广多远，具体问 $9$ 阶符号序列中是否每个尺寸都有非零的半菱形子式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Beluhov"
+        ],
+        "locator": "arXiv:2602.24239v2, §10, second paragraph, second question, master-sequence case, printed and PDF p. 23.",
+        "path": "README.md",
+        "prior_credit": "On p. 23, Beluhov reports a finite-field computation showing that the half-diamond rank of the order-$9$ unit Somos sequence exceeds $2500$. For the unit sequence all coefficients and seed entries are $1$. Beluhov poses the infinite-rank question for the master sequence in the next paragraph.",
+        "revision": "20208f88a624f25593e220c8fc4a0a2eca631db4",
+        "sha256": "caa8d837d4288f5a0c7e9560ed93bee12a3c596eccfbf064fd042c76e13fd41d"
+      },
+      "state": "preparing",
+      "target_digest": "2cb161954e341eb42bb4f80136bfc1da1db47f3bc39696bb3f1cd9c13506ffc3"
+    }
+  }
 }
